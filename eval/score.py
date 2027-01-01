@@ -5,12 +5,12 @@ LABELS = ["conveyor_jam", "photoeye_dirty", "communication_error",
           "sensor_fault", "vfd_fault", "bcr_read_failure"]
 
 def num(text):
-    return float(text.split()[0])
+    return 0.0 if text == "unavailable" else float(text.split()[0])
 
 def rules(s):
     if s["vfd_params"] == "lost": return "vfd_fault"
     if s["network_link"] == "down": return "communication_error"
-    if num(s["bcr_read_rate"]) < 93: return "bcr_read_failure"
+    if s["bcr_read_rate"] != "unavailable" and num(s["bcr_read_rate"]) < 93: return "bcr_read_failure"
     if s["photoeye"] == "no_change": return "sensor_fault"
     if s["photoeye"] == "blocked":
         return "conveyor_jam" if num(s["motor_current"]) > 6.75 else "photoeye_dirty"
@@ -32,7 +32,8 @@ def load_llm(name="Qwen/Qwen2.5-1.5B-Instruct"):
 
 if __name__ == "__main__":
     predict = rules if sys.argv[1] == "rules" else load_llm()
-    with open("data/test.jsonl") as f:
+    path = sys.argv[2] if len(sys.argv) > 2 else "data/test.jsonl"
+    with open(path) as f:
         cases = [json.loads(line) for line in f]
     start = time.time()
     preds = [predict(c["signals"]) for c in cases]
