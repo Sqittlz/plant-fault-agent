@@ -1,0 +1,6 @@
+pyyaml
+torch
+transformers
+accelerate
+sentence-transformers
+peft

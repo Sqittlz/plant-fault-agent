@@ -1,0 +1,4 @@
+__pycache__/
+lora_out/
+*.zip
+*.patch
