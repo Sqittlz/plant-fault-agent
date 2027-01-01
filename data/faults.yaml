@@ -3,7 +3,7 @@ healthy:   # every fault starts here and overrides some values
   motor_speed: normal
   photoeye: clear
   network_link: up
-  switch_power: on
+  switch_power: "on"
   heartbeat: ok
   sequence_step: advancing
   vfd_params: ok
