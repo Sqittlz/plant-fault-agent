@@ -1,0 +1,31 @@
+healthy:   # every fault starts here and overrides some values
+  motor_current: normal
+  motor_speed: normal
+  photoeye: clear
+  network_link: up
+  switch_power: on
+  heartbeat: ok
+  sequence_step: advancing
+  vfd_params: ok
+  bcr_read_rate: normal
+  product_id: known
+
+faults:
+  - id: conveyor_jam
+    signals: {motor_current: high, motor_speed: low, photoeye: blocked, sequence_step: stuck}
+    fix: Lock out the conveyor, clear the jam, reset the overload.
+  - id: photoeye_dirty
+    signals: {photoeye: blocked, sequence_step: stuck}
+    fix: Clean and realign the sensor, then verify it switches.
+  - id: communication_error
+    signals: {network_link: down, heartbeat: lost, sequence_step: stuck}
+    fix: Check switch power and cabling, then confirm heartbeat sync.
+  - id: sensor_fault
+    signals: {photoeye: no_change, sequence_step: stuck}
+    fix: Check logic, trend the sensor, then reseat or replace it.
+  - id: vfd_fault
+    signals: {vfd_params: lost, motor_speed: zero, heartbeat: lost, sequence_step: stuck}
+    fix: Re-upload parameters, check the Ethernet connection, power cycle.
+  - id: bcr_read_failure
+    signals: {bcr_read_rate: low, product_id: unknown}
+    fix: Tune the BCR software, adjust logic MOVs, reposition the BCR.
